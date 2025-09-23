@@ -54,8 +54,8 @@
 #define ATSIGN      141
 
 char *tokenName[] = {
-    "CLASS",
-    "INHERITS",
+    "CLASS",    // START : 진짜 Class
+    "INHERITS", // 무조건 Class "이름" inherits "이름" 으로 한단말이지.
     "IF",
     "THEN",
     "ELSE",
@@ -76,7 +76,7 @@ char *tokenName[] = {
     "TYPE",
     "ID",
     "INTEGER",
-    "STRING",
+    "STRING",   // END
     "LPAREN",
     "RPAREN",
     "LBRACE",

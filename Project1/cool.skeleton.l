@@ -17,12 +17,17 @@ int lineNo = 1;
 
 NEWLINE     (\r\n|\n)
 WHITESPACE  [ \t]+
+LOWERCHARACTER  [a-z]
+UPPERCHARACTER  [A-Z]
 
 /*** Rule Section ***/
 %%
                 
-{WHITESPACE}    /* SKIP */
+{WHITESPACE}    /*  SKIP    */
 {NEWLINE}       { lineNo++; }
+
+"Class" { return CLASS; }
+"inherits" {return INHERITS;}
 
 "("     { return LPAREN; }
 ")"     { return RPAREN; }
@@ -43,6 +48,9 @@ WHITESPACE  [ \t]+
 "/"     { return DIV; }
 "~"     { return NEG; }
 "@"     { return ATSIGN; }
+
+
+
 .       { fprintf(stderr, "Invalid character %s in line %d\n", yytext, lineNo);
           exit(1);
         }
