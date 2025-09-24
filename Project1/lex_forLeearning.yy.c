@@ -105,6 +105,7 @@ typedef unsigned int flex_uint32_t;
 /* Returned upon end-of-file. */
 #define YY_NULL 0
 
+// cÀÎ ¾Æ½ºÅ°ÄÚµå¸¦ YY_CHARÇüÀ¸·Î Çüº¯È¯ ÇØÁÖ´Â ¸ÅÅ©·Î.
 /* Promotes a possibly negative, possibly signed char to an
  *   integer in range [0..255] for use as an array index.
  */
@@ -179,8 +180,8 @@ extern FILE *yyin, *yyout;
 		} \
 	while ( 0 )
 #define unput(c) yyunput( c, (yytext_ptr)  )
-/* yy_buffer_stateë¡œ buffer ìƒíƒœë¥¼ ê´€ë¦¬í•œë‹¤.
- * inputíŒŒì¼, input buffer, í˜„ìž¬ ë²„í¼ì—ì„œ ìžê¸° ìœ„ì¹˜, bufferì˜ ì‚¬ì´ì¦ˆ, charê°œìˆ˜
+/* yy_buffer_state·Î buffer »óÅÂ¸¦ °ü¸®ÇÑ´Ù.
+ * inputÆÄÀÏ, input buffer, ÇöÀç ¹öÆÛ¿¡¼­ ÀÚ±â À§Ä¡, bufferÀÇ »çÀÌÁî, char°³¼ö
  */
 #ifndef YY_STRUCT_YY_BUFFER_STATE
 #define YY_STRUCT_YY_BUFFER_STATE
@@ -346,11 +347,11 @@ static void yynoreturn yy_fatal_error ( const char* msg  );
 
 /* Done after the current pattern has been matched and before the
  * corresponding action - sets up yytext.
- ìž ê·¸ëŸ¼ yy_bpê°€ textì˜ ì‹œìž‘ í¬ì¸í„° ã…‡ã…‡
- yy_cpëŠ” ë í¬ì¸í„° ã…‡ã…‡
- yy_hold_char sëŠ” yy_cpì˜ ë§ˆì§€ë§‰ ì‹¤ì œ ê¸€ìž char.
- ê·¸ í›„ yy_cpë¥¼ NULë¡œ ë°”ê¿ˆ. -> cì–¸ì–´ì—ì„œ ë¬¸ìžì—´ ë ì‹¬ë³¼
- yy_c_buf_pëŠ” yy_cp 
+ ÀÚ ±×·³ yy_bp°¡ textÀÇ ½ÃÀÛ Æ÷ÀÎÅÍ ¤·¤·
+ yy_cp´Â ³¡ Æ÷ÀÎÅÍ ¤·¤·
+ yy_hold_char s´Â yy_cpÀÇ ¸¶Áö¸· ½ÇÁ¦ ±ÛÀÚ char.
+ ±× ÈÄ yy_cp¸¦ NUL·Î ¹Ù²Þ. -> c¾ð¾î¿¡¼­ ¹®ÀÚ¿­ ³¡ ½Éº¼
+ yy_c_buf_p´Â yy_cp 
 
  */
 #define YY_DO_BEFORE_ACTION \
@@ -375,6 +376,7 @@ static const flex_int16_t yy_accept[30] =
         5,    6,   20,    1,    2,    8,    7,   10,    0
     } ;
 
+	//¾Æ½ºÅ°ÄÚµå
 static const YY_CHAR yy_ec[256] =
     {   0,
         1,    1,    1,    1,    1,    1,    1,    1,    2,    3,
@@ -463,9 +465,9 @@ char *yytext;
 #line 1 "cool.skeleton.l"
 /*
  * Copyright(c) 2020-2024 All rights reserved by Heekuck Oh.
- * ì´ í”„ë¡œê·¸ëž¨ì€ í•œì–‘ëŒ€í•™êµ ERICA ì»´í“¨í„°í•™ë¶€ í•™ìƒì„ ìœ„í•œ êµìœ¡ìš©ìœ¼ë¡œ ì œìž‘ë˜ì—ˆë‹¤.
- * í•œì–‘ëŒ€í•™êµ ERICA í•™ìƒì´ ì•„ë‹Œ ìžëŠ” ì´ í”„ë¡œê·¸ëž¨ì„ ìˆ˜ì •í•˜ê±°ë‚˜ ë°°í¬í•  ìˆ˜ ì—†ë‹¤.
- * í”„ë¡œê·¸ëž¨ì„ ìˆ˜ì •í•  ê²½ìš° ë‚ ì§œ, í•™ê³¼, í•™ë²ˆ, ì´ë¦„, ìˆ˜ì • ë‚´ìš©ì„ ê¸°ë¡í•œë‹¤.
+ * ÀÌ ÇÁ·Î±×·¥Àº ÇÑ¾ç´ëÇÐ±³ ERICA ÄÄÇ»ÅÍÇÐºÎ ÇÐ»ýÀ» À§ÇÑ ±³À°¿ëÀ¸·Î Á¦ÀÛµÇ¾ú´Ù.
+ * ÇÑ¾ç´ëÇÐ±³ ERICA ÇÐ»ýÀÌ ¾Æ´Ñ ÀÚ´Â ÀÌ ÇÁ·Î±×·¥À» ¼öÁ¤ÇÏ°Å³ª ¹èÆ÷ÇÒ ¼ö ¾ø´Ù.
+ * ÇÁ·Î±×·¥À» ¼öÁ¤ÇÒ °æ¿ì ³¯Â¥, ÇÐ°ú, ÇÐ¹ø, ÀÌ¸§, ¼öÁ¤ ³»¿ëÀ» ±â·ÏÇÑ´Ù.
  */
 /*** Definition Section ***/
 #define YY_NO_INPUT 1
@@ -657,8 +659,8 @@ extern int yylex (void);
 	YY_USER_ACTION
 
 /** The main scanner function which does all the work.
- * ì‹¤ì œ yy_lex í•¨ìˆ˜. ë§¤í¬ë¡œë¡œ ì‹¤ì œ ì½”ë“œë¥¼ êµ¬í˜„í•´ì„œ, ìœ ì—°ì„±ì„ ë†’ì˜€ë‹¤ë¦¬..
- ì–˜ë§Œ ì´í•´í•˜ë©´ ì¢‹ì„ë“¯./
+ * ½ÇÁ¦ yy_lex ÇÔ¼ö. ¸ÅÅ©·Î·Î ½ÇÁ¦ ÄÚµå¸¦ ±¸ÇöÇØ¼­, À¯¿¬¼ºÀ» ³ô¿´´Ù¸®..
+ ¾ê¸¸ ÀÌÇØÇÏ¸é ÁÁÀ»µí./
  */
 YY_DECL
 {
@@ -690,7 +692,7 @@ YY_DECL
 				yy_create_buffer( yyin, YY_BUF_SIZE );
 		}
 // #endregion
-		yy_load_buffer_state(  );// fileì„ loadí•œ bufferì—ì„œ ì“°ì¼ signatureë“œë¦‰ã„¹ ë¶ˆëŸ¬ì˜¨ë‹¤.
+		yy_load_buffer_state(  );// fileÀ» loadÇÑ buffer¿¡¼­ ¾²ÀÏ signatureµå¸ª¤© ºÒ·¯¿Â´Ù.
 		}
 
 	{
@@ -702,27 +704,27 @@ YY_DECL
 
 	while ( /*CONSTCOND*/1 )		/* loops until end-of-file is reached */
 		{
-		yy_cp = (yy_c_buf_p); // yy_c_buf_p : í˜„ìž¬ ë²„í¼ì—ì„œ ì½ê³  ìžˆëŠ” charí˜• í¬ì¸í„°
-		// yy_cpëŠ” charí˜• í¬ì¸í„°
+		yy_cp = (yy_c_buf_p); // yy_c_buf_p : ÇöÀç ¹öÆÛ¿¡¼­ ÀÐ°í ÀÖ´Â charÇü Æ÷ÀÎÅÍ
+		// yy_cp´Â charÇü Æ÷ÀÎÅÍ
 
 		/* Support of yytext. */
-		*yy_cp = (yy_hold_char); //yy_hold_charê°€ ì›ëž˜ ë§ˆì§€ë§‰ ê¸€ìžì˜€ìœ¼ë‹ˆ ê·¸ê±¸ ë³µì›í•œë‹¤.
+		*yy_cp = (yy_hold_char); //yy_hold_char°¡ ¿ø·¡ ¸¶Áö¸· ±ÛÀÚ¿´À¸´Ï ±×°É º¹¿øÇÑ´Ù.
 
 		/* yy_bp points to the position in yy_ch_buf of the start of
 		 * the current run.
 		 */
-		yy_bp = yy_cp; // yy_bp ì´ˆê¸°í™”(ì‹œì ê³¼ ëì ì„ ê°™ì´í•´ì„œ ì‹œìž‘.)
+		yy_bp = yy_cp; // yy_bp ÃÊ±âÈ­(½ÃÁ¡°ú ³¡Á¡À» °°ÀÌÇØ¼­ ½ÃÀÛ.)
 
-		yy_current_state = (yy_start); // ìžê·¸ëŸ¼ state ì‹œìž‘.
-//#region yy_match
+		yy_current_state = (yy_start); // ÀÚ±×·³ state ½ÃÀÛ.
+	// #region yy_match 
 yy_match: 
 		do
-			{
-			YY_CHAR yy_c = yy_ec[YY_SC_TO_UI(*yy_cp)] ;
-			if ( yy_accept[yy_current_state] )
+			{// ¿¹½Ã·Î ( ÀÌ µé¾î¿ÔÀ»¶§, yy_charÇüÀ¸·Î Çü º¯È¯ ÈÄ yy_ec¿¡ ¸ÅÇÎ. -> yy_sc_to_ui´Â ¾Æ½ºÅ°ÄÚµåÈ­ 40ÀÌ µÊ.
+			YY_CHAR yy_c = yy_ec[YY_SC_TO_UI(*yy_cp)] ; 
+			if ( yy_accept[yy_current_state] ) // ÇöÀç »óÅÂ°¡ ÅäÅ«ÀÇ ³¡ÀÌ¸é -actionÇÏ·¯°¡±â.
 				{
-				(yy_last_accepting_state) = yy_current_state;
-				(yy_last_accepting_cpos) = yy_cp;
+				(yy_last_accepting_state) = yy_current_state; // ¸¶Áö¸· state¸¦ °»½Å?
+				(yy_last_accepting_cpos) = yy_cp; // cp¿¡ ÀúÀå.. µÇµ¹¾Æ¿À±â À§ÇØ
 				}
 			while ( yy_chk[yy_base[yy_current_state] + yy_c] != yy_current_state )
 				{
@@ -730,11 +732,11 @@ yy_match:
 				if ( yy_current_state >= 30 )
 					yy_c = yy_meta[yy_c];
 				}
-			yy_current_state = yy_nxt[yy_base[yy_current_state] + yy_c];
+			yy_current_state = yy_nxt[yy_base[yy_current_state] + yy_c]; // 8ÀÌ µÆ³×?
 			++yy_cp;
 			}
 		while ( yy_base[yy_current_state] != 29 );
-//#endregion
+	// #endregion
 yy_find_action:
 		yy_act = yy_accept[yy_current_state];
 		if ( yy_act == 0 )
@@ -748,31 +750,30 @@ yy_find_action:
 
 do_action:	/* This label is used only to access EOF actions. */
 
-		switch ( yy_act )
+	switch ( yy_act )
 	{ /* beginning of action switch */
-			case 0: /* must back up */
+		case 0: /* must back up */
 			/* undo the effects of YY_DO_BEFORE_ACTION */
 			*yy_cp = (yy_hold_char);
 			yy_cp = (yy_last_accepting_cpos);
 			yy_current_state = (yy_last_accepting_state);
 			goto yy_find_action;
-
-case 1:
-YY_RULE_SETUP
-#line 25 "cool.skeleton.l"
-/*  SKIP    */
-	YY_BREAK
-case 2:
-/* rule 2 can match eol */
-YY_RULE_SETUP
-#line 26 "cool.skeleton.l"
-{ lineNo++; }
-	YY_BREAK
-case 3:
-YY_RULE_SETUP
-#line 28 "cool.skeleton.l"
-{ return LPAREN; }
-	YY_BREAK
+		case 1:
+			YY_RULE_SETUP
+			#line 25 "cool.skeleton.l"
+			/*  SKIP    */
+				YY_BREAK
+		case 2:
+			/* rule 2 can match eol */
+			YY_RULE_SETUP
+			#line 26 "cool.skeleton.l"
+			{ lineNo++; }
+				YY_BREAK
+		case 3:		
+			YY_RULE_SETUP
+			#line 28 "cool.skeleton.l"
+			{ return LPAREN; }
+				YY_BREAK
 case 4:
 YY_RULE_SETUP
 #line 29 "cool.skeleton.l"
@@ -1009,7 +1010,7 @@ case YY_STATE_EOF(INITIAL):
 	} /* end of user's declarations */
 } /* end of yylex */
 
-// ì—¬ê¸°ê¹Œì§€ê°€ ë©”ì¸ Scannerì˜ yylexí•¨ìˆ˜.
+// ¿©±â±îÁö°¡ ¸ÞÀÎ ScannerÀÇ yylexÇÔ¼ö.
 
 /* yy_get_next_buffer - try to read in a new buffer
  *
@@ -1342,12 +1343,12 @@ static yy_state_type yy_try_NUL_trans  (yy_state_type yy_current_state )
 	(yy_did_buffer_switch_on_eof) = 1;
 }
 
-/** bufferì˜ ìƒíƒœë¥¼ ê°€ì ¸ì˜¨ë‹¤. initì—ì„œ YY_CURRENT_BUFFER
+/** bufferÀÇ »óÅÂ¸¦ °¡Á®¿Â´Ù. init¿¡¼­ YY_CURRENT_BUFFER
  */
 static void yy_load_buffer_state  (void)
 {
-	(yy_n_chars) = YY_CURRENT_BUFFER_LVALUE->yy_n_chars; // ë²„í¼ìŠ¤íƒì—ì„œ yy_n_char : inputë²„í¼ì˜ char ê°œìˆ˜ë¥¼ ê°€ì ¸ì˜¨ë‹¤.
-	(yytext_ptr) = (yy_c_buf_p) = YY_CURRENT_BUFFER_LVALUE->yy_buf_pos; // í˜„ìž¬ bufferì˜ ìœ„ì¹˜ë„ ê°€ì ¸ì˜¤ê³  ã…‡ã…‡
+	(yy_n_chars) = YY_CURRENT_BUFFER_LVALUE->yy_n_chars; // ¹öÆÛ½ºÅÃ¿¡¼­ yy_n_char : input¹öÆÛÀÇ char °³¼ö¸¦ °¡Á®¿Â´Ù.
+	(yytext_ptr) = (yy_c_buf_p) = YY_CURRENT_BUFFER_LVALUE->yy_buf_pos; // ÇöÀç bufferÀÇ À§Ä¡µµ °¡Á®¿À°í ¤·¤·
 	yyin = YY_CURRENT_BUFFER_LVALUE->yy_input_file; // 
 	(yy_hold_char) = *(yy_c_buf_p);
 }
@@ -1855,15 +1856,15 @@ int main(int argc, char *argv[])
     int token;
 
     /*
-     * ìŠ¤ìº”í•  COOL íŒŒì¼ì„ ì—°ë‹¤. íŒŒì¼ëª…ì´ ì—†ìœ¼ë©´ í‘œì¤€ìž…ë ¥ì´ ì‚¬ìš©ëœë‹¤.
+     * ½ºÄµÇÒ COOL ÆÄÀÏÀ» ¿¬´Ù. ÆÄÀÏ¸íÀÌ ¾øÀ¸¸é Ç¥ÁØÀÔ·ÂÀÌ »ç¿ëµÈ´Ù.
      */
     if (argc > 1)
         if (!(yyin = fopen(argv[1],"r"))) {
-            printf("\"%s\"ëŠ” ìž˜ëª»ëœ íŒŒì¼ ê²½ë¡œìž…ë‹ˆë‹¤.\n", argv[1]);
+            printf("\"%s\"´Â Àß¸øµÈ ÆÄÀÏ °æ·ÎÀÔ´Ï´Ù.\n", argv[1]);
             exit(1);
         }
     /* 
-     * í† í°ì„ ì‹ë³„í•  ë•Œë§ˆë‹¤ ì¤„ë²ˆí˜¸, íƒ€ìž…, ë¬¸ìžì—´(lexeme)ì„ ì¶œë ¥í•œë‹¤
+     * ÅäÅ«À» ½Äº°ÇÒ ¶§¸¶´Ù ÁÙ¹øÈ£, Å¸ÀÔ, ¹®ÀÚ¿­(lexeme)À» Ãâ·ÂÇÑ´Ù
      */
     for (token = yylex(); token != YY_NULL; token = yylex())
         printf("%03d:[%s] %s\n", lineNo, tokenName[token-100], yytext);
