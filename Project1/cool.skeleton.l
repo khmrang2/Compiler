@@ -17,18 +17,66 @@ int lineNo = 1;
 
 NEWLINE     (\r\n|\n)
 WHITESPACE  [ \t]+
-LOWERCHARACTER  [a-z]
-UPPERCHARACTER  [A-Z]
+LOWERCHAR   [a-z]
+UPPERCHAR   [A-Z]
+CHAR        [LOWERCHARUPPERCHAR]
+DIGIT       [0-9]
+DIGITS      {digit}+
+IDENTIFIER  {CHAR+DIGITS+}
 
-/*** Rule Section ***/
+%x          comment string_read
 %%
-                
-{WHITESPACE}    /*  SKIP    */
-{NEWLINE}       { lineNo++; }
 
-"Class" { return CLASS; }
-"inherits" {return INHERITS;}
+    int comment_caller = 0;
+    int comment_depth = 0;
 
+"(*"        {
+                comment_caller = INITIAL;
+                ++comment_depth;
+                BEGIN(comment);
+                //printf("[line:%d]주석 시작 : %s\n", lineNo, yytext);
+            }
+
+<comment>.*"(*"     {
+                        /* 주석 내 주석은 앞의 문자를 .으로 처리하고 시작한다. */
+                        ++comment_depth;
+                        // printf("[line:%d]주석 안의 주석 시작\n", lineNo);
+                    }
+<comment>[^*\n]*            /* 주석 내 문자는 SKIP. */
+<comment>"*"+[^)\n]*        /* 뒤에 ')'가 오지 않는 '*' 시퀀스 처리 */
+<comment>{NEWLINE}          ++lineNo; /* skip : 주석 내 줄바꿈. %x 라..*/
+<comment>{WHITESPACE}*"*)"  {
+                                comment_depth--;
+                                if(!comment_depth){
+                                    BEGIN(comment_caller);
+                                }   
+                            }
+"--".*          /* 한줄 주석 처리*/
+
+["]     {
+            // 문자열 처리 시작!
+            yymore();
+            BEGIN(string_read);
+        }
+
+<string_read>[^"\\\n]+      { yymore();} // 실제 \n과 를 제외한 모든 문자 받아들이기.
+
+<string_read>\\.    {yymore();} // 이스케이프 문자 모두 버려. 
+
+<string_read>\n     { // 개행문자는 띄어야지 ㅇㅇ
+                        ++lineNo;
+                        yymore();
+                    }
+
+<string_read>["]    { // 문자열 처리 끝!
+                        BEGIN(INITIAL);
+                        return STRING;
+                    }
+        
+{WHITESPACE}        /*  SKIP    */
+{NEWLINE}           { lineNo++; }
+(?i:class)          { return CLASS; }
+(?i:inherits)       { return INHERITS; }
 "("     { return LPAREN; }
 ")"     { return RPAREN; }
 "{"     { return LBRACE; }
@@ -48,13 +96,9 @@ UPPERCHARACTER  [A-Z]
 "/"     { return DIV; }
 "~"     { return NEG; }
 "@"     { return ATSIGN; }
-
-
-
 .       { fprintf(stderr, "Invalid character %s in line %d\n", yytext, lineNo);
           exit(1);
         }
-
 %%
 /*** Code Section ***/
 int main(int argc, char *argv[])
