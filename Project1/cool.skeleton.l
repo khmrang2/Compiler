@@ -22,7 +22,7 @@ UPPERCHAR   [A-Z]
 CHAR        [LOWERCHARUPPERCHAR]
 DIGIT       [0-9]
 DIGITS      {digit}+
-IDENTIFIER  {CHAR+DIGITS+}
+IDENTIFIER  {CHAR}({CHAR}|{DIGIT})*
 
 %x          comment string_read
 %%
