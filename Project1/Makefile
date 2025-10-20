@@ -43,7 +43,7 @@ EXPECT      ?= sample.cl.out
 # .l 파일 수정하면 flex → 컴파일
 # @test -f "$(LEXSRC)" || { echo "없음: $(LEXSRC)"; exit 2; }
 flex:
-	@test -f "$(FILE)" || { echo "입력한 파일이 없음 ㅇㅇ"; exit 2; }
+	@test "$(FILE)" || { echo "입력한 파일이 없음 ㅇㅇ"; exit 2; }
 	flex "$(FILE)"
 	$(CC) $(CFLAGS) -c lex.yy.c
 	$(CC) -o cool_lexer lex.yy.o $(CLIBS)

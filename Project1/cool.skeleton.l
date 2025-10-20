@@ -13,22 +13,27 @@
 #include <stdlib.h>
 #include "cool.tab.h"
 int lineNo = 1;
+int chars = 0;
+int words = 0;
+int lines = 0;
 %}
 
 NEWLINE     (\r\n|\n)
-WHITESPACE  [ \t]+
-LOWERCHAR   [a-z]
-UPPERCHAR   [A-Z]
-CHAR        [LOWERCHARUPPERCHAR]
+WHITESPACE  [ \t\f\r\v]+
+LOWER       [a-z]
+UPPER       [A-Z]
 DIGIT       [0-9]
-DIGITS      {digit}+
-IDENTIFIER  {CHAR+DIGITS+}
+DIGITS      {DIGIT}+
+ALPHABET    ({LOWER}|{UPPER})
+IDENTIFIER  {LOWER}({ALPHABET}|{DIGIT}|_)*
+TYPENAME    {UPPER}({ALPHABET}|{DIGIT}|_)*
 
 %x          comment string_read
 %%
 
     int comment_caller = 0;
     int comment_depth = 0;
+
 
 "(*"        {
                 comment_caller = INITIAL;
@@ -60,9 +65,7 @@ IDENTIFIER  {CHAR+DIGITS+}
         }
 
 <string_read>[^"\\\n]+      { yymore();} // 실제 \n과 를 제외한 모든 문자 받아들이기.
-
 <string_read>\\.    {yymore();} // 이스케이프 문자 모두 버려. 
-
 <string_read>\n     { // 개행문자는 띄어야지 ㅇㅇ
                         ++lineNo;
                         yymore();
@@ -72,11 +75,30 @@ IDENTIFIER  {CHAR+DIGITS+}
                         BEGIN(INITIAL);
                         return STRING;
                     }
-        
 {WHITESPACE}        /*  SKIP    */
 {NEWLINE}           { lineNo++; }
 (?i:class)          { return CLASS; }
 (?i:inherits)       { return INHERITS; }
+(?i:if)             { return IF; }
+(?i:then)           { return THEN; }
+(?i:else)           { return ELSE; }
+(?i:fi)             { return FI; }
+(?i:while)          { return WHILE; }
+(?i:loop)           { return LOOP; }
+(?i:pool)           { return POOL; }
+(?i:let)            { return LET; }
+(?i:in)             { return IN; }
+(?i:case)           { return CASE; }
+(?i:of)             { return OF; }
+(?i:esac)           { return ESAC; }
+(?i:new)            { return NEW; }
+(?i:isvoid)         { return ISVOID; }
+(?i:not)            { return NOT; }
+[t](?i:rue)         { return TRUE; }
+[f](?i:alse)        { return FALSE; }
+{DIGITS}            { return INTEGER; }
+{IDENTIFIER}        { return ID; }
+{TYPENAME}          { return TYPE;}
 "("     { return LPAREN; }
 ")"     { return RPAREN; }
 "{"     { return LBRACE; }
