@@ -54,12 +54,14 @@ void yyerror(char const *s);
 /* 0. 연산자 우선순위 선언: 낮은 우선순위부터 높은 우선순위 순서대로 작성 */
 
 /* 가장 낮은 우선순위: 비교 연산자 */
-%nonassoc LT LTE EQUAL  
+%right ASSIGN          /* 가장 낮음 */
+%right NOT
+%nonassoc LT LTE EQUAL
 %left PLUS MINUS
 %left MUL DIV
-%right NEG
-%right NOT
-%right ASSIGN
+%right ISVOID
+%right NEG             /* 가장 높음 (이 그룹 안에서) */
+
 
 
 %start program
@@ -122,10 +124,18 @@ block_expr_list:
 block_expr: 
     expr SEMICOLON;
 
+arg_list:
+    arg
+    | arg_list COMMA arg
+    | %empty;
+
+arg:
+    expr;
+
 expr:
     ID ASSIGN expr
-    | expr optional_dispatch DOT ID LPAREN parameter_list RPAREN
-    | ID LPAREN parameter_list RPAREN
+    | expr optional_dispatch DOT ID LPAREN arg_list RPAREN
+    | ID LPAREN arg_list RPAREN
     | IF expr THEN expr ELSE expr FI
     | WHILE expr LOOP expr POOL
     | LBRACE block_expr_list RBRACE
@@ -178,7 +188,7 @@ int main(int argc, char *argv[])
     /*
      * 구문분석을 위해 수행한다.
      */
-    yydebug = 1; // 디버그 출력을 활성화합니다.
+    //yydebug = 1; // 디버그 출력을 활성화합니다.
     yyparse();
     /*
      * 오류의 개수를 출력한다.

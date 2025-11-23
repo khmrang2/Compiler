@@ -18,7 +18,7 @@ all: lex.yy.o cool.tab.o node.o
 	$(CC) -o cool_parser lex.yy.o cool.tab.o node.o $(CLIBS)
 
 cool.tab.h cool.tab.c: cool.y node.h
-	bison -d --debug cool.y
+	bison -d cool.y
 	
 cool.tab.o: cool.tab.h cool.tab.c
 	$(CC) $(CFLAGS) -c cool.tab.c
