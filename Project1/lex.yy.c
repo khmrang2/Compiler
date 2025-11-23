@@ -612,12 +612,9 @@ char *yytext;
 #include <stdlib.h>
 #include "cool.tab.h"
 int lineNo = 1;
-int chars = 0;
-int words = 0;
-int lines = 0;
-#line 619 "lex.yy.c"
+#line 616 "lex.yy.c"
 
-#line 621 "lex.yy.c"
+#line 618 "lex.yy.c"
 
 #define INITIAL 0
 #define comment 1
@@ -834,15 +831,15 @@ YY_DECL
 		}
 
 	{
+#line 29 "cool.skeleton.l"
+
+
 #line 32 "cool.skeleton.l"
-
-
-#line 35 "cool.skeleton.l"
     int comment_caller = 0;
     int comment_depth = 0;
 
 
-#line 846 "lex.yy.c"
+#line 843 "lex.yy.c"
 
 	while ( /*CONSTCOND*/1 )		/* loops until end-of-file is reached */
 		{
@@ -907,7 +904,7 @@ do_action:	/* This label is used only to access EOF actions. */
 
 case 1:
 YY_RULE_SETUP
-#line 39 "cool.skeleton.l"
+#line 36 "cool.skeleton.l"
 {
                 comment_caller = INITIAL;
                 ++comment_depth;
@@ -917,7 +914,7 @@ YY_RULE_SETUP
 	YY_BREAK
 case 2:
 YY_RULE_SETUP
-#line 46 "cool.skeleton.l"
+#line 43 "cool.skeleton.l"
 {
                         /* 주석 내 주석은 앞의 문자를 .으로 처리하고 시작한다. */
                         ++comment_depth;
@@ -926,23 +923,23 @@ YY_RULE_SETUP
 	YY_BREAK
 case 3:
 YY_RULE_SETUP
-#line 51 "cool.skeleton.l"
+#line 48 "cool.skeleton.l"
 /* 주석 내 문자는 SKIP. */
 	YY_BREAK
 case 4:
 YY_RULE_SETUP
-#line 52 "cool.skeleton.l"
+#line 49 "cool.skeleton.l"
 /* 뒤에 ')'가 오지 않는 '*' 시퀀스 처리 */
 	YY_BREAK
 case 5:
 /* rule 5 can match eol */
 YY_RULE_SETUP
-#line 53 "cool.skeleton.l"
+#line 50 "cool.skeleton.l"
 ++lineNo; /* skip : 주석 내 줄바꿈. %x 라..*/
 	YY_BREAK
 case 6:
 YY_RULE_SETUP
-#line 54 "cool.skeleton.l"
+#line 51 "cool.skeleton.l"
 {
                                 comment_depth--;
                                 if(!comment_depth){
@@ -952,12 +949,12 @@ YY_RULE_SETUP
 	YY_BREAK
 case 7:
 YY_RULE_SETUP
-#line 60 "cool.skeleton.l"
+#line 57 "cool.skeleton.l"
 /* 한줄 주석 처리*/
 	YY_BREAK
 case 8:
 YY_RULE_SETUP
-#line 62 "cool.skeleton.l"
+#line 59 "cool.skeleton.l"
 {
             // 문자열 처리 시작!
             yymore();
@@ -966,18 +963,18 @@ YY_RULE_SETUP
 	YY_BREAK
 case 9:
 YY_RULE_SETUP
-#line 68 "cool.skeleton.l"
+#line 65 "cool.skeleton.l"
 { yymore();} // 실제 \n과 를 제외한 모든 문자 받아들이기.
 	YY_BREAK
 case 10:
 YY_RULE_SETUP
-#line 69 "cool.skeleton.l"
+#line 66 "cool.skeleton.l"
 {yymore();} // 이스케이프 문자 모두 버려. 
 	YY_BREAK
 case 11:
 /* rule 11 can match eol */
 YY_RULE_SETUP
-#line 70 "cool.skeleton.l"
+#line 67 "cool.skeleton.l"
 { // 개행문자는 띄어야지 ㅇㅇ
                         ++lineNo;
                         yymore();
@@ -985,7 +982,7 @@ YY_RULE_SETUP
 	YY_BREAK
 case 12:
 YY_RULE_SETUP
-#line 75 "cool.skeleton.l"
+#line 72 "cool.skeleton.l"
 { // 문자열 처리 끝!
                         BEGIN(INITIAL);
                         return STRING;
@@ -993,233 +990,233 @@ YY_RULE_SETUP
 	YY_BREAK
 case 13:
 YY_RULE_SETUP
-#line 79 "cool.skeleton.l"
+#line 76 "cool.skeleton.l"
 /*  SKIP    */
 	YY_BREAK
 case 14:
 /* rule 14 can match eol */
 YY_RULE_SETUP
-#line 80 "cool.skeleton.l"
+#line 77 "cool.skeleton.l"
 { lineNo++; }
 	YY_BREAK
 case 15:
 YY_RULE_SETUP
-#line 81 "cool.skeleton.l"
+#line 78 "cool.skeleton.l"
 { return CLASS; }
 	YY_BREAK
 case 16:
 YY_RULE_SETUP
-#line 82 "cool.skeleton.l"
+#line 79 "cool.skeleton.l"
 { return INHERITS; }
 	YY_BREAK
 case 17:
 YY_RULE_SETUP
-#line 83 "cool.skeleton.l"
+#line 80 "cool.skeleton.l"
 { return IF; }
 	YY_BREAK
 case 18:
 YY_RULE_SETUP
-#line 84 "cool.skeleton.l"
+#line 81 "cool.skeleton.l"
 { return THEN; }
 	YY_BREAK
 case 19:
 YY_RULE_SETUP
-#line 85 "cool.skeleton.l"
+#line 82 "cool.skeleton.l"
 { return ELSE; }
 	YY_BREAK
 case 20:
 YY_RULE_SETUP
-#line 86 "cool.skeleton.l"
+#line 83 "cool.skeleton.l"
 { return FI; }
 	YY_BREAK
 case 21:
 YY_RULE_SETUP
-#line 87 "cool.skeleton.l"
+#line 84 "cool.skeleton.l"
 { return WHILE; }
 	YY_BREAK
 case 22:
 YY_RULE_SETUP
-#line 88 "cool.skeleton.l"
+#line 85 "cool.skeleton.l"
 { return LOOP; }
 	YY_BREAK
 case 23:
 YY_RULE_SETUP
-#line 89 "cool.skeleton.l"
+#line 86 "cool.skeleton.l"
 { return POOL; }
 	YY_BREAK
 case 24:
 YY_RULE_SETUP
-#line 90 "cool.skeleton.l"
+#line 87 "cool.skeleton.l"
 { return LET; }
 	YY_BREAK
 case 25:
 YY_RULE_SETUP
-#line 91 "cool.skeleton.l"
+#line 88 "cool.skeleton.l"
 { return IN; }
 	YY_BREAK
 case 26:
 YY_RULE_SETUP
-#line 92 "cool.skeleton.l"
+#line 89 "cool.skeleton.l"
 { return CASE; }
 	YY_BREAK
 case 27:
 YY_RULE_SETUP
-#line 93 "cool.skeleton.l"
+#line 90 "cool.skeleton.l"
 { return OF; }
 	YY_BREAK
 case 28:
 YY_RULE_SETUP
-#line 94 "cool.skeleton.l"
+#line 91 "cool.skeleton.l"
 { return ESAC; }
 	YY_BREAK
 case 29:
 YY_RULE_SETUP
-#line 95 "cool.skeleton.l"
+#line 92 "cool.skeleton.l"
 { return NEW; }
 	YY_BREAK
 case 30:
 YY_RULE_SETUP
-#line 96 "cool.skeleton.l"
+#line 93 "cool.skeleton.l"
 { return ISVOID; }
 	YY_BREAK
 case 31:
 YY_RULE_SETUP
-#line 97 "cool.skeleton.l"
+#line 94 "cool.skeleton.l"
 { return NOT; }
 	YY_BREAK
 case 32:
 YY_RULE_SETUP
-#line 98 "cool.skeleton.l"
+#line 95 "cool.skeleton.l"
 { return TRUE; }
 	YY_BREAK
 case 33:
 YY_RULE_SETUP
-#line 99 "cool.skeleton.l"
+#line 96 "cool.skeleton.l"
 { return FALSE; }
 	YY_BREAK
 case 34:
 YY_RULE_SETUP
-#line 100 "cool.skeleton.l"
+#line 97 "cool.skeleton.l"
 { return INTEGER; }
 	YY_BREAK
 case 35:
 YY_RULE_SETUP
-#line 101 "cool.skeleton.l"
+#line 98 "cool.skeleton.l"
 { return ID; }
 	YY_BREAK
 case 36:
 YY_RULE_SETUP
-#line 102 "cool.skeleton.l"
+#line 99 "cool.skeleton.l"
 { return TYPE;}
 	YY_BREAK
 case 37:
 YY_RULE_SETUP
-#line 103 "cool.skeleton.l"
+#line 100 "cool.skeleton.l"
 { return LPAREN; }
 	YY_BREAK
 case 38:
 YY_RULE_SETUP
-#line 104 "cool.skeleton.l"
+#line 101 "cool.skeleton.l"
 { return RPAREN; }
 	YY_BREAK
 case 39:
 YY_RULE_SETUP
-#line 105 "cool.skeleton.l"
+#line 102 "cool.skeleton.l"
 { return LBRACE; }
 	YY_BREAK
 case 40:
 YY_RULE_SETUP
-#line 106 "cool.skeleton.l"
+#line 103 "cool.skeleton.l"
 { return RBRACE; }
 	YY_BREAK
 case 41:
 YY_RULE_SETUP
-#line 107 "cool.skeleton.l"
+#line 104 "cool.skeleton.l"
 { return LTE; }
 	YY_BREAK
 case 42:
 YY_RULE_SETUP
-#line 108 "cool.skeleton.l"
+#line 105 "cool.skeleton.l"
 { return ASSIGN; }
 	YY_BREAK
 case 43:
 YY_RULE_SETUP
-#line 109 "cool.skeleton.l"
+#line 106 "cool.skeleton.l"
 { return LT; }
 	YY_BREAK
 case 44:
 YY_RULE_SETUP
-#line 110 "cool.skeleton.l"
+#line 107 "cool.skeleton.l"
 { return DARROW; }
 	YY_BREAK
 case 45:
 YY_RULE_SETUP
-#line 111 "cool.skeleton.l"
+#line 108 "cool.skeleton.l"
 { return EQUAL; }
 	YY_BREAK
 case 46:
 YY_RULE_SETUP
-#line 112 "cool.skeleton.l"
+#line 109 "cool.skeleton.l"
 { return COMMA; }
 	YY_BREAK
 case 47:
 YY_RULE_SETUP
-#line 113 "cool.skeleton.l"
+#line 110 "cool.skeleton.l"
 { return SEMICOLON; }
 	YY_BREAK
 case 48:
 YY_RULE_SETUP
-#line 114 "cool.skeleton.l"
+#line 111 "cool.skeleton.l"
 { return COLON; }
 	YY_BREAK
 case 49:
 YY_RULE_SETUP
-#line 115 "cool.skeleton.l"
+#line 112 "cool.skeleton.l"
 { return DOT; }
 	YY_BREAK
 case 50:
 YY_RULE_SETUP
-#line 116 "cool.skeleton.l"
+#line 113 "cool.skeleton.l"
 { return PLUS; }
 	YY_BREAK
 case 51:
 YY_RULE_SETUP
-#line 117 "cool.skeleton.l"
+#line 114 "cool.skeleton.l"
 { return MINUS; }
 	YY_BREAK
 case 52:
 YY_RULE_SETUP
-#line 118 "cool.skeleton.l"
+#line 115 "cool.skeleton.l"
 { return MUL; }
 	YY_BREAK
 case 53:
 YY_RULE_SETUP
-#line 119 "cool.skeleton.l"
+#line 116 "cool.skeleton.l"
 { return DIV; }
 	YY_BREAK
 case 54:
 YY_RULE_SETUP
-#line 120 "cool.skeleton.l"
+#line 117 "cool.skeleton.l"
 { return NEG; }
 	YY_BREAK
 case 55:
 YY_RULE_SETUP
-#line 121 "cool.skeleton.l"
+#line 118 "cool.skeleton.l"
 { return ATSIGN; }
 	YY_BREAK
 case 56:
 YY_RULE_SETUP
-#line 122 "cool.skeleton.l"
+#line 119 "cool.skeleton.l"
 { fprintf(stderr, "Invalid character %s in line %d\n", yytext, lineNo);
           exit(1);
         }
 	YY_BREAK
 case 57:
 YY_RULE_SETUP
-#line 125 "cool.skeleton.l"
+#line 122 "cool.skeleton.l"
 ECHO;
 	YY_BREAK
-#line 1223 "lex.yy.c"
+#line 1220 "lex.yy.c"
 case YY_STATE_EOF(INITIAL):
 case YY_STATE_EOF(comment):
 case YY_STATE_EOF(string_read):
@@ -2189,7 +2186,7 @@ void yyfree (void * ptr )
 
 #define YYTABLES_NAME "yytables"
 
-#line 125 "cool.skeleton.l"
+#line 122 "cool.skeleton.l"
 
 /*** Code Section ***/
 int main(int argc, char *argv[])
@@ -2210,3 +2207,4 @@ int main(int argc, char *argv[])
     for (token = yylex(); token != YY_NULL; token = yylex())
         printf("%03d:[%s] %s\n", lineNo, tokenName[token-100], yytext);
 }
+

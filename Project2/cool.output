@@ -1,0 +1,1996 @@
+State 59 conflicts: 8 shift/reduce, 1 reduce/reduce
+State 60 conflicts: 1 shift/reduce, 1 reduce/reduce
+State 65 conflicts: 1 shift/reduce, 1 reduce/reduce
+State 89 conflicts: 1 shift/reduce, 1 reduce/reduce
+State 90 conflicts: 1 shift/reduce, 1 reduce/reduce
+State 91 conflicts: 1 shift/reduce, 1 reduce/reduce
+State 92 conflicts: 1 shift/reduce, 1 reduce/reduce
+State 93 conflicts: 1 shift/reduce, 1 reduce/reduce
+State 94 conflicts: 1 shift/reduce, 1 reduce/reduce
+State 95 conflicts: 1 shift/reduce, 1 reduce/reduce
+State 96 conflicts: 1 shift/reduce, 1 reduce/reduce
+State 102 conflicts: 8 shift/reduce, 1 reduce/reduce
+
+
+Grammar
+
+    0 $accept: program $end
+
+    1 program: class_list
+
+    2 class_list: class
+    3           | class_list class
+
+    4 class: CLASS TYPE LBRACE feature_list RBRACE SEMICOLON
+    5      | CLASS TYPE INHERITS TYPE LBRACE feature_list RBRACE SEMICOLON
+
+    6 feature_list: feature_list feature
+    7             | %empty
+
+    8 feature: ID LPAREN parameter_list RPAREN COLON TYPE LBRACE expr RBRACE SEMICOLON
+    9        | ID COLON TYPE optional_difinition SEMICOLON
+
+   10 parameter_list: parameter
+   11               | parameter_list COMMA parameter
+   12               | %empty
+
+   13 parameter: ID COLON TYPE
+
+   14 optional_difinition: ASSIGN expr
+   15                    | %empty
+
+   16 optional_dispatch: ATSIGN TYPE
+   17                  | %empty
+
+   18 let_list: let_binding
+   19         | let_list COMMA let_binding
+
+   20 let_binding: ID COLON TYPE optional_difinition
+
+   21 case_list: case_branch
+   22          | case_list case_branch
+
+   23 case_branch: ID COLON TYPE DARROW expr SEMICOLON
+
+   24 block_expr_list: block_expr
+   25                | block_expr_list block_expr
+
+   26 block_expr: expr SEMICOLON
+
+   27 expr: ID ASSIGN expr
+   28     | expr optional_dispatch DOT ID LPAREN parameter_list RPAREN
+   29     | ID LPAREN parameter_list RPAREN
+   30     | IF expr THEN expr ELSE expr FI
+   31     | WHILE expr LOOP expr POOL
+   32     | LBRACE block_expr_list RBRACE
+   33     | LET let_list IN expr
+   34     | CASE expr OF case_list ESAC
+   35     | NEW TYPE
+   36     | ISVOID expr
+   37     | expr PLUS expr
+   38     | expr MINUS expr
+   39     | expr MUL expr
+   40     | expr DIV expr
+   41     | NEG expr
+   42     | expr LT expr
+   43     | expr LTE expr
+   44     | expr EQUAL expr
+   45     | NOT expr
+   46     | LPAREN expr RPAREN
+   47     | ID
+   48     | INTEGER
+   49     | STRING
+   50     | TRUE
+   51     | FALSE
+
+
+Terminals, with rules where they appear
+
+    $end (0) 0
+    error (256)
+    CLASS (258) 4 5
+    INHERITS (259) 5
+    IF (260) 30
+    THEN (261) 30
+    ELSE (262) 30
+    FI (263) 30
+    LET (264) 33
+    IN (265) 33
+    WHILE (266) 31
+    LOOP (267) 31
+    POOL (268) 31
+    CASE (269) 34
+    OF (270) 34
+    ESAC (271) 34
+    NEW (272) 35
+    ISVOID (273) 36
+    NOT (274) 45
+    LPAREN (275) 8 28 29 46
+    RPAREN (276) 8 28 29 46
+    LBRACE (277) 4 5 8 32
+    RBRACE (278) 4 5 8 32
+    EQUAL (279) 44
+    LTE (280) 43
+    LT (281) 42
+    DARROW (282) 23
+    ASSIGN (283) 14 27
+    COMMA (284) 11 19
+    SEMICOLON (285) 4 5 8 9 23 26
+    COLON (286) 8 9 13 20 23
+    DOT (287) 28
+    PLUS (288) 37
+    MINUS (289) 38
+    MUL (290) 39
+    DIV (291) 40
+    NEG (292) 41
+    ATSIGN (293) 16
+    TRUE (294) 50
+    FALSE (295) 51
+    STRING <sval> (296) 49
+    TYPE <sval> (297) 4 5 8 9 13 16 20 23 35
+    ID <sval> (298) 8 9 13 20 23 27 28 29 47
+    INTEGER <ival> (299) 48
+
+
+Nonterminals, with rules where they appear
+
+    $accept (45)
+        on left: 0
+    program (46)
+        on left: 1
+        on right: 0
+    class_list (47)
+        on left: 2 3
+        on right: 1 3
+    class (48)
+        on left: 4 5
+        on right: 2 3
+    feature_list (49)
+        on left: 6 7
+        on right: 4 5 6
+    feature (50)
+        on left: 8 9
+        on right: 6
+    parameter_list (51)
+        on left: 10 11 12
+        on right: 8 11 28 29
+    parameter (52)
+        on left: 13
+        on right: 10 11
+    optional_difinition (53)
+        on left: 14 15
+        on right: 9 20
+    optional_dispatch (54)
+        on left: 16 17
+        on right: 28
+    let_list (55)
+        on left: 18 19
+        on right: 19 33
+    let_binding (56)
+        on left: 20
+        on right: 18 19
+    case_list (57)
+        on left: 21 22
+        on right: 22 34
+    case_branch (58)
+        on left: 23
+        on right: 21 22
+    block_expr_list (59)
+        on left: 24 25
+        on right: 25 32
+    block_expr (60)
+        on left: 26
+        on right: 24 25
+    expr (61)
+        on left: 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51
+        on right: 8 14 23 26 27 28 30 31 33 34 36 37 38 39 40 41 42 43 44 45 46
+
+
+State 0
+
+    0 $accept: . program $end
+
+    CLASS  shift, and go to state 1
+
+    program     go to state 2
+    class_list  go to state 3
+    class       go to state 4
+
+
+State 1
+
+    4 class: CLASS . TYPE LBRACE feature_list RBRACE SEMICOLON
+    5      | CLASS . TYPE INHERITS TYPE LBRACE feature_list RBRACE SEMICOLON
+
+    TYPE  shift, and go to state 5
+
+
+State 2
+
+    0 $accept: program . $end
+
+    $end  shift, and go to state 6
+
+
+State 3
+
+    1 program: class_list .
+    3 class_list: class_list . class
+
+    CLASS  shift, and go to state 1
+
+    $default  reduce using rule 1 (program)
+
+    class  go to state 7
+
+
+State 4
+
+    2 class_list: class .
+
+    $default  reduce using rule 2 (class_list)
+
+
+State 5
+
+    4 class: CLASS TYPE . LBRACE feature_list RBRACE SEMICOLON
+    5      | CLASS TYPE . INHERITS TYPE LBRACE feature_list RBRACE SEMICOLON
+
+    INHERITS  shift, and go to state 8
+    LBRACE    shift, and go to state 9
+
+
+State 6
+
+    0 $accept: program $end .
+
+    $default  accept
+
+
+State 7
+
+    3 class_list: class_list class .
+
+    $default  reduce using rule 3 (class_list)
+
+
+State 8
+
+    5 class: CLASS TYPE INHERITS . TYPE LBRACE feature_list RBRACE SEMICOLON
+
+    TYPE  shift, and go to state 10
+
+
+State 9
+
+    4 class: CLASS TYPE LBRACE . feature_list RBRACE SEMICOLON
+
+    $default  reduce using rule 7 (feature_list)
+
+    feature_list  go to state 11
+
+
+State 10
+
+    5 class: CLASS TYPE INHERITS TYPE . LBRACE feature_list RBRACE SEMICOLON
+
+    LBRACE  shift, and go to state 12
+
+
+State 11
+
+    4 class: CLASS TYPE LBRACE feature_list . RBRACE SEMICOLON
+    6 feature_list: feature_list . feature
+
+    RBRACE  shift, and go to state 13
+    ID      shift, and go to state 14
+
+    feature  go to state 15
+
+
+State 12
+
+    5 class: CLASS TYPE INHERITS TYPE LBRACE . feature_list RBRACE SEMICOLON
+
+    $default  reduce using rule 7 (feature_list)
+
+    feature_list  go to state 16
+
+
+State 13
+
+    4 class: CLASS TYPE LBRACE feature_list RBRACE . SEMICOLON
+
+    SEMICOLON  shift, and go to state 17
+
+
+State 14
+
+    8 feature: ID . LPAREN parameter_list RPAREN COLON TYPE LBRACE expr RBRACE SEMICOLON
+    9        | ID . COLON TYPE optional_difinition SEMICOLON
+
+    LPAREN  shift, and go to state 18
+    COLON   shift, and go to state 19
+
+
+State 15
+
+    6 feature_list: feature_list feature .
+
+    $default  reduce using rule 6 (feature_list)
+
+
+State 16
+
+    5 class: CLASS TYPE INHERITS TYPE LBRACE feature_list . RBRACE SEMICOLON
+    6 feature_list: feature_list . feature
+
+    RBRACE  shift, and go to state 20
+    ID      shift, and go to state 14
+
+    feature  go to state 15
+
+
+State 17
+
+    4 class: CLASS TYPE LBRACE feature_list RBRACE SEMICOLON .
+
+    $default  reduce using rule 4 (class)
+
+
+State 18
+
+    8 feature: ID LPAREN . parameter_list RPAREN COLON TYPE LBRACE expr RBRACE SEMICOLON
+
+    ID  shift, and go to state 21
+
+    $default  reduce using rule 12 (parameter_list)
+
+    parameter_list  go to state 22
+    parameter       go to state 23
+
+
+State 19
+
+    9 feature: ID COLON . TYPE optional_difinition SEMICOLON
+
+    TYPE  shift, and go to state 24
+
+
+State 20
+
+    5 class: CLASS TYPE INHERITS TYPE LBRACE feature_list RBRACE . SEMICOLON
+
+    SEMICOLON  shift, and go to state 25
+
+
+State 21
+
+   13 parameter: ID . COLON TYPE
+
+    COLON  shift, and go to state 26
+
+
+State 22
+
+    8 feature: ID LPAREN parameter_list . RPAREN COLON TYPE LBRACE expr RBRACE SEMICOLON
+   11 parameter_list: parameter_list . COMMA parameter
+
+    RPAREN  shift, and go to state 27
+    COMMA   shift, and go to state 28
+
+
+State 23
+
+   10 parameter_list: parameter .
+
+    $default  reduce using rule 10 (parameter_list)
+
+
+State 24
+
+    9 feature: ID COLON TYPE . optional_difinition SEMICOLON
+
+    ASSIGN  shift, and go to state 29
+
+    $default  reduce using rule 15 (optional_difinition)
+
+    optional_difinition  go to state 30
+
+
+State 25
+
+    5 class: CLASS TYPE INHERITS TYPE LBRACE feature_list RBRACE SEMICOLON .
+
+    $default  reduce using rule 5 (class)
+
+
+State 26
+
+   13 parameter: ID COLON . TYPE
+
+    TYPE  shift, and go to state 31
+
+
+State 27
+
+    8 feature: ID LPAREN parameter_list RPAREN . COLON TYPE LBRACE expr RBRACE SEMICOLON
+
+    COLON  shift, and go to state 32
+
+
+State 28
+
+   11 parameter_list: parameter_list COMMA . parameter
+
+    ID  shift, and go to state 21
+
+    parameter  go to state 33
+
+
+State 29
+
+   14 optional_difinition: ASSIGN . expr
+
+    IF       shift, and go to state 34
+    LET      shift, and go to state 35
+    WHILE    shift, and go to state 36
+    CASE     shift, and go to state 37
+    NEW      shift, and go to state 38
+    ISVOID   shift, and go to state 39
+    NOT      shift, and go to state 40
+    LPAREN   shift, and go to state 41
+    LBRACE   shift, and go to state 42
+    NEG      shift, and go to state 43
+    TRUE     shift, and go to state 44
+    FALSE    shift, and go to state 45
+    STRING   shift, and go to state 46
+    ID       shift, and go to state 47
+    INTEGER  shift, and go to state 48
+
+    expr  go to state 49
+
+
+State 30
+
+    9 feature: ID COLON TYPE optional_difinition . SEMICOLON
+
+    SEMICOLON  shift, and go to state 50
+
+
+State 31
+
+   13 parameter: ID COLON TYPE .
+
+    $default  reduce using rule 13 (parameter)
+
+
+State 32
+
+    8 feature: ID LPAREN parameter_list RPAREN COLON . TYPE LBRACE expr RBRACE SEMICOLON
+
+    TYPE  shift, and go to state 51
+
+
+State 33
+
+   11 parameter_list: parameter_list COMMA parameter .
+
+    $default  reduce using rule 11 (parameter_list)
+
+
+State 34
+
+   30 expr: IF . expr THEN expr ELSE expr FI
+
+    IF       shift, and go to state 34
+    LET      shift, and go to state 35
+    WHILE    shift, and go to state 36
+    CASE     shift, and go to state 37
+    NEW      shift, and go to state 38
+    ISVOID   shift, and go to state 39
+    NOT      shift, and go to state 40
+    LPAREN   shift, and go to state 41
+    LBRACE   shift, and go to state 42
+    NEG      shift, and go to state 43
+    TRUE     shift, and go to state 44
+    FALSE    shift, and go to state 45
+    STRING   shift, and go to state 46
+    ID       shift, and go to state 47
+    INTEGER  shift, and go to state 48
+
+    expr  go to state 52
+
+
+State 35
+
+   33 expr: LET . let_list IN expr
+
+    ID  shift, and go to state 53
+
+    let_list     go to state 54
+    let_binding  go to state 55
+
+
+State 36
+
+   31 expr: WHILE . expr LOOP expr POOL
+
+    IF       shift, and go to state 34
+    LET      shift, and go to state 35
+    WHILE    shift, and go to state 36
+    CASE     shift, and go to state 37
+    NEW      shift, and go to state 38
+    ISVOID   shift, and go to state 39
+    NOT      shift, and go to state 40
+    LPAREN   shift, and go to state 41
+    LBRACE   shift, and go to state 42
+    NEG      shift, and go to state 43
+    TRUE     shift, and go to state 44
+    FALSE    shift, and go to state 45
+    STRING   shift, and go to state 46
+    ID       shift, and go to state 47
+    INTEGER  shift, and go to state 48
+
+    expr  go to state 56
+
+
+State 37
+
+   34 expr: CASE . expr OF case_list ESAC
+
+    IF       shift, and go to state 34
+    LET      shift, and go to state 35
+    WHILE    shift, and go to state 36
+    CASE     shift, and go to state 37
+    NEW      shift, and go to state 38
+    ISVOID   shift, and go to state 39
+    NOT      shift, and go to state 40
+    LPAREN   shift, and go to state 41
+    LBRACE   shift, and go to state 42
+    NEG      shift, and go to state 43
+    TRUE     shift, and go to state 44
+    FALSE    shift, and go to state 45
+    STRING   shift, and go to state 46
+    ID       shift, and go to state 47
+    INTEGER  shift, and go to state 48
+
+    expr  go to state 57
+
+
+State 38
+
+   35 expr: NEW . TYPE
+
+    TYPE  shift, and go to state 58
+
+
+State 39
+
+   36 expr: ISVOID . expr
+
+    IF       shift, and go to state 34
+    LET      shift, and go to state 35
+    WHILE    shift, and go to state 36
+    CASE     shift, and go to state 37
+    NEW      shift, and go to state 38
+    ISVOID   shift, and go to state 39
+    NOT      shift, and go to state 40
+    LPAREN   shift, and go to state 41
+    LBRACE   shift, and go to state 42
+    NEG      shift, and go to state 43
+    TRUE     shift, and go to state 44
+    FALSE    shift, and go to state 45
+    STRING   shift, and go to state 46
+    ID       shift, and go to state 47
+    INTEGER  shift, and go to state 48
+
+    expr  go to state 59
+
+
+State 40
+
+   45 expr: NOT . expr
+
+    IF       shift, and go to state 34
+    LET      shift, and go to state 35
+    WHILE    shift, and go to state 36
+    CASE     shift, and go to state 37
+    NEW      shift, and go to state 38
+    ISVOID   shift, and go to state 39
+    NOT      shift, and go to state 40
+    LPAREN   shift, and go to state 41
+    LBRACE   shift, and go to state 42
+    NEG      shift, and go to state 43
+    TRUE     shift, and go to state 44
+    FALSE    shift, and go to state 45
+    STRING   shift, and go to state 46
+    ID       shift, and go to state 47
+    INTEGER  shift, and go to state 48
+
+    expr  go to state 60
+
+
+State 41
+
+   46 expr: LPAREN . expr RPAREN
+
+    IF       shift, and go to state 34
+    LET      shift, and go to state 35
+    WHILE    shift, and go to state 36
+    CASE     shift, and go to state 37
+    NEW      shift, and go to state 38
+    ISVOID   shift, and go to state 39
+    NOT      shift, and go to state 40
+    LPAREN   shift, and go to state 41
+    LBRACE   shift, and go to state 42
+    NEG      shift, and go to state 43
+    TRUE     shift, and go to state 44
+    FALSE    shift, and go to state 45
+    STRING   shift, and go to state 46
+    ID       shift, and go to state 47
+    INTEGER  shift, and go to state 48
+
+    expr  go to state 61
+
+
+State 42
+
+   32 expr: LBRACE . block_expr_list RBRACE
+
+    IF       shift, and go to state 34
+    LET      shift, and go to state 35
+    WHILE    shift, and go to state 36
+    CASE     shift, and go to state 37
+    NEW      shift, and go to state 38
+    ISVOID   shift, and go to state 39
+    NOT      shift, and go to state 40
+    LPAREN   shift, and go to state 41
+    LBRACE   shift, and go to state 42
+    NEG      shift, and go to state 43
+    TRUE     shift, and go to state 44
+    FALSE    shift, and go to state 45
+    STRING   shift, and go to state 46
+    ID       shift, and go to state 47
+    INTEGER  shift, and go to state 48
+
+    block_expr_list  go to state 62
+    block_expr       go to state 63
+    expr             go to state 64
+
+
+State 43
+
+   41 expr: NEG . expr
+
+    IF       shift, and go to state 34
+    LET      shift, and go to state 35
+    WHILE    shift, and go to state 36
+    CASE     shift, and go to state 37
+    NEW      shift, and go to state 38
+    ISVOID   shift, and go to state 39
+    NOT      shift, and go to state 40
+    LPAREN   shift, and go to state 41
+    LBRACE   shift, and go to state 42
+    NEG      shift, and go to state 43
+    TRUE     shift, and go to state 44
+    FALSE    shift, and go to state 45
+    STRING   shift, and go to state 46
+    ID       shift, and go to state 47
+    INTEGER  shift, and go to state 48
+
+    expr  go to state 65
+
+
+State 44
+
+   50 expr: TRUE .
+
+    $default  reduce using rule 50 (expr)
+
+
+State 45
+
+   51 expr: FALSE .
+
+    $default  reduce using rule 51 (expr)
+
+
+State 46
+
+   49 expr: STRING .
+
+    $default  reduce using rule 49 (expr)
+
+
+State 47
+
+   27 expr: ID . ASSIGN expr
+   29     | ID . LPAREN parameter_list RPAREN
+   47     | ID .
+
+    LPAREN  shift, and go to state 66
+    ASSIGN  shift, and go to state 67
+
+    $default  reduce using rule 47 (expr)
+
+
+State 48
+
+   48 expr: INTEGER .
+
+    $default  reduce using rule 48 (expr)
+
+
+State 49
+
+   14 optional_difinition: ASSIGN expr .
+   28 expr: expr . optional_dispatch DOT ID LPAREN parameter_list RPAREN
+   37     | expr . PLUS expr
+   38     | expr . MINUS expr
+   39     | expr . MUL expr
+   40     | expr . DIV expr
+   42     | expr . LT expr
+   43     | expr . LTE expr
+   44     | expr . EQUAL expr
+
+    EQUAL   shift, and go to state 68
+    LTE     shift, and go to state 69
+    LT      shift, and go to state 70
+    PLUS    shift, and go to state 71
+    MINUS   shift, and go to state 72
+    MUL     shift, and go to state 73
+    DIV     shift, and go to state 74
+    ATSIGN  shift, and go to state 75
+
+    DOT       reduce using rule 17 (optional_dispatch)
+    $default  reduce using rule 14 (optional_difinition)
+
+    optional_dispatch  go to state 76
+
+
+State 50
+
+    9 feature: ID COLON TYPE optional_difinition SEMICOLON .
+
+    $default  reduce using rule 9 (feature)
+
+
+State 51
+
+    8 feature: ID LPAREN parameter_list RPAREN COLON TYPE . LBRACE expr RBRACE SEMICOLON
+
+    LBRACE  shift, and go to state 77
+
+
+State 52
+
+   28 expr: expr . optional_dispatch DOT ID LPAREN parameter_list RPAREN
+   30     | IF expr . THEN expr ELSE expr FI
+   37     | expr . PLUS expr
+   38     | expr . MINUS expr
+   39     | expr . MUL expr
+   40     | expr . DIV expr
+   42     | expr . LT expr
+   43     | expr . LTE expr
+   44     | expr . EQUAL expr
+
+    THEN    shift, and go to state 78
+    EQUAL   shift, and go to state 68
+    LTE     shift, and go to state 69
+    LT      shift, and go to state 70
+    PLUS    shift, and go to state 71
+    MINUS   shift, and go to state 72
+    MUL     shift, and go to state 73
+    DIV     shift, and go to state 74
+    ATSIGN  shift, and go to state 75
+
+    $default  reduce using rule 17 (optional_dispatch)
+
+    optional_dispatch  go to state 76
+
+
+State 53
+
+   20 let_binding: ID . COLON TYPE optional_difinition
+
+    COLON  shift, and go to state 79
+
+
+State 54
+
+   19 let_list: let_list . COMMA let_binding
+   33 expr: LET let_list . IN expr
+
+    IN     shift, and go to state 80
+    COMMA  shift, and go to state 81
+
+
+State 55
+
+   18 let_list: let_binding .
+
+    $default  reduce using rule 18 (let_list)
+
+
+State 56
+
+   28 expr: expr . optional_dispatch DOT ID LPAREN parameter_list RPAREN
+   31     | WHILE expr . LOOP expr POOL
+   37     | expr . PLUS expr
+   38     | expr . MINUS expr
+   39     | expr . MUL expr
+   40     | expr . DIV expr
+   42     | expr . LT expr
+   43     | expr . LTE expr
+   44     | expr . EQUAL expr
+
+    LOOP    shift, and go to state 82
+    EQUAL   shift, and go to state 68
+    LTE     shift, and go to state 69
+    LT      shift, and go to state 70
+    PLUS    shift, and go to state 71
+    MINUS   shift, and go to state 72
+    MUL     shift, and go to state 73
+    DIV     shift, and go to state 74
+    ATSIGN  shift, and go to state 75
+
+    $default  reduce using rule 17 (optional_dispatch)
+
+    optional_dispatch  go to state 76
+
+
+State 57
+
+   28 expr: expr . optional_dispatch DOT ID LPAREN parameter_list RPAREN
+   34     | CASE expr . OF case_list ESAC
+   37     | expr . PLUS expr
+   38     | expr . MINUS expr
+   39     | expr . MUL expr
+   40     | expr . DIV expr
+   42     | expr . LT expr
+   43     | expr . LTE expr
+   44     | expr . EQUAL expr
+
+    OF      shift, and go to state 83
+    EQUAL   shift, and go to state 68
+    LTE     shift, and go to state 69
+    LT      shift, and go to state 70
+    PLUS    shift, and go to state 71
+    MINUS   shift, and go to state 72
+    MUL     shift, and go to state 73
+    DIV     shift, and go to state 74
+    ATSIGN  shift, and go to state 75
+
+    $default  reduce using rule 17 (optional_dispatch)
+
+    optional_dispatch  go to state 76
+
+
+State 58
+
+   35 expr: NEW TYPE .
+
+    $default  reduce using rule 35 (expr)
+
+
+State 59
+
+   28 expr: expr . optional_dispatch DOT ID LPAREN parameter_list RPAREN
+   36     | ISVOID expr .
+   37     | expr . PLUS expr
+   38     | expr . MINUS expr
+   39     | expr . MUL expr
+   40     | expr . DIV expr
+   42     | expr . LT expr
+   43     | expr . LTE expr
+   44     | expr . EQUAL expr
+
+    EQUAL   shift, and go to state 68
+    LTE     shift, and go to state 69
+    LT      shift, and go to state 70
+    PLUS    shift, and go to state 71
+    MINUS   shift, and go to state 72
+    MUL     shift, and go to state 73
+    DIV     shift, and go to state 74
+    ATSIGN  shift, and go to state 75
+
+    EQUAL     [reduce using rule 36 (expr)]
+    LTE       [reduce using rule 36 (expr)]
+    LT        [reduce using rule 36 (expr)]
+    DOT       reduce using rule 17 (optional_dispatch)
+    DOT       [reduce using rule 36 (expr)]
+    PLUS      [reduce using rule 36 (expr)]
+    MINUS     [reduce using rule 36 (expr)]
+    MUL       [reduce using rule 36 (expr)]
+    DIV       [reduce using rule 36 (expr)]
+    ATSIGN    [reduce using rule 36 (expr)]
+    $default  reduce using rule 36 (expr)
+
+    optional_dispatch  go to state 76
+
+
+State 60
+
+   28 expr: expr . optional_dispatch DOT ID LPAREN parameter_list RPAREN
+   37     | expr . PLUS expr
+   38     | expr . MINUS expr
+   39     | expr . MUL expr
+   40     | expr . DIV expr
+   42     | expr . LT expr
+   43     | expr . LTE expr
+   44     | expr . EQUAL expr
+   45     | NOT expr .
+
+    ATSIGN  shift, and go to state 75
+
+    DOT       reduce using rule 17 (optional_dispatch)
+    DOT       [reduce using rule 45 (expr)]
+    ATSIGN    [reduce using rule 45 (expr)]
+    $default  reduce using rule 45 (expr)
+
+    optional_dispatch  go to state 76
+
+
+State 61
+
+   28 expr: expr . optional_dispatch DOT ID LPAREN parameter_list RPAREN
+   37     | expr . PLUS expr
+   38     | expr . MINUS expr
+   39     | expr . MUL expr
+   40     | expr . DIV expr
+   42     | expr . LT expr
+   43     | expr . LTE expr
+   44     | expr . EQUAL expr
+   46     | LPAREN expr . RPAREN
+
+    RPAREN  shift, and go to state 84
+    EQUAL   shift, and go to state 68
+    LTE     shift, and go to state 69
+    LT      shift, and go to state 70
+    PLUS    shift, and go to state 71
+    MINUS   shift, and go to state 72
+    MUL     shift, and go to state 73
+    DIV     shift, and go to state 74
+    ATSIGN  shift, and go to state 75
+
+    $default  reduce using rule 17 (optional_dispatch)
+
+    optional_dispatch  go to state 76
+
+
+State 62
+
+   25 block_expr_list: block_expr_list . block_expr
+   32 expr: LBRACE block_expr_list . RBRACE
+
+    IF       shift, and go to state 34
+    LET      shift, and go to state 35
+    WHILE    shift, and go to state 36
+    CASE     shift, and go to state 37
+    NEW      shift, and go to state 38
+    ISVOID   shift, and go to state 39
+    NOT      shift, and go to state 40
+    LPAREN   shift, and go to state 41
+    LBRACE   shift, and go to state 42
+    RBRACE   shift, and go to state 85
+    NEG      shift, and go to state 43
+    TRUE     shift, and go to state 44
+    FALSE    shift, and go to state 45
+    STRING   shift, and go to state 46
+    ID       shift, and go to state 47
+    INTEGER  shift, and go to state 48
+
+    block_expr  go to state 86
+    expr        go to state 64
+
+
+State 63
+
+   24 block_expr_list: block_expr .
+
+    $default  reduce using rule 24 (block_expr_list)
+
+
+State 64
+
+   26 block_expr: expr . SEMICOLON
+   28 expr: expr . optional_dispatch DOT ID LPAREN parameter_list RPAREN
+   37     | expr . PLUS expr
+   38     | expr . MINUS expr
+   39     | expr . MUL expr
+   40     | expr . DIV expr
+   42     | expr . LT expr
+   43     | expr . LTE expr
+   44     | expr . EQUAL expr
+
+    EQUAL      shift, and go to state 68
+    LTE        shift, and go to state 69
+    LT         shift, and go to state 70
+    SEMICOLON  shift, and go to state 87
+    PLUS       shift, and go to state 71
+    MINUS      shift, and go to state 72
+    MUL        shift, and go to state 73
+    DIV        shift, and go to state 74
+    ATSIGN     shift, and go to state 75
+
+    $default  reduce using rule 17 (optional_dispatch)
+
+    optional_dispatch  go to state 76
+
+
+State 65
+
+   28 expr: expr . optional_dispatch DOT ID LPAREN parameter_list RPAREN
+   37     | expr . PLUS expr
+   38     | expr . MINUS expr
+   39     | expr . MUL expr
+   40     | expr . DIV expr
+   41     | NEG expr .
+   42     | expr . LT expr
+   43     | expr . LTE expr
+   44     | expr . EQUAL expr
+
+    ATSIGN  shift, and go to state 75
+
+    DOT       reduce using rule 17 (optional_dispatch)
+    DOT       [reduce using rule 41 (expr)]
+    ATSIGN    [reduce using rule 41 (expr)]
+    $default  reduce using rule 41 (expr)
+
+    optional_dispatch  go to state 76
+
+
+State 66
+
+   29 expr: ID LPAREN . parameter_list RPAREN
+
+    ID  shift, and go to state 21
+
+    $default  reduce using rule 12 (parameter_list)
+
+    parameter_list  go to state 88
+    parameter       go to state 23
+
+
+State 67
+
+   27 expr: ID ASSIGN . expr
+
+    IF       shift, and go to state 34
+    LET      shift, and go to state 35
+    WHILE    shift, and go to state 36
+    CASE     shift, and go to state 37
+    NEW      shift, and go to state 38
+    ISVOID   shift, and go to state 39
+    NOT      shift, and go to state 40
+    LPAREN   shift, and go to state 41
+    LBRACE   shift, and go to state 42
+    NEG      shift, and go to state 43
+    TRUE     shift, and go to state 44
+    FALSE    shift, and go to state 45
+    STRING   shift, and go to state 46
+    ID       shift, and go to state 47
+    INTEGER  shift, and go to state 48
+
+    expr  go to state 89
+
+
+State 68
+
+   44 expr: expr EQUAL . expr
+
+    IF       shift, and go to state 34
+    LET      shift, and go to state 35
+    WHILE    shift, and go to state 36
+    CASE     shift, and go to state 37
+    NEW      shift, and go to state 38
+    ISVOID   shift, and go to state 39
+    NOT      shift, and go to state 40
+    LPAREN   shift, and go to state 41
+    LBRACE   shift, and go to state 42
+    NEG      shift, and go to state 43
+    TRUE     shift, and go to state 44
+    FALSE    shift, and go to state 45
+    STRING   shift, and go to state 46
+    ID       shift, and go to state 47
+    INTEGER  shift, and go to state 48
+
+    expr  go to state 90
+
+
+State 69
+
+   43 expr: expr LTE . expr
+
+    IF       shift, and go to state 34
+    LET      shift, and go to state 35
+    WHILE    shift, and go to state 36
+    CASE     shift, and go to state 37
+    NEW      shift, and go to state 38
+    ISVOID   shift, and go to state 39
+    NOT      shift, and go to state 40
+    LPAREN   shift, and go to state 41
+    LBRACE   shift, and go to state 42
+    NEG      shift, and go to state 43
+    TRUE     shift, and go to state 44
+    FALSE    shift, and go to state 45
+    STRING   shift, and go to state 46
+    ID       shift, and go to state 47
+    INTEGER  shift, and go to state 48
+
+    expr  go to state 91
+
+
+State 70
+
+   42 expr: expr LT . expr
+
+    IF       shift, and go to state 34
+    LET      shift, and go to state 35
+    WHILE    shift, and go to state 36
+    CASE     shift, and go to state 37
+    NEW      shift, and go to state 38
+    ISVOID   shift, and go to state 39
+    NOT      shift, and go to state 40
+    LPAREN   shift, and go to state 41
+    LBRACE   shift, and go to state 42
+    NEG      shift, and go to state 43
+    TRUE     shift, and go to state 44
+    FALSE    shift, and go to state 45
+    STRING   shift, and go to state 46
+    ID       shift, and go to state 47
+    INTEGER  shift, and go to state 48
+
+    expr  go to state 92
+
+
+State 71
+
+   37 expr: expr PLUS . expr
+
+    IF       shift, and go to state 34
+    LET      shift, and go to state 35
+    WHILE    shift, and go to state 36
+    CASE     shift, and go to state 37
+    NEW      shift, and go to state 38
+    ISVOID   shift, and go to state 39
+    NOT      shift, and go to state 40
+    LPAREN   shift, and go to state 41
+    LBRACE   shift, and go to state 42
+    NEG      shift, and go to state 43
+    TRUE     shift, and go to state 44
+    FALSE    shift, and go to state 45
+    STRING   shift, and go to state 46
+    ID       shift, and go to state 47
+    INTEGER  shift, and go to state 48
+
+    expr  go to state 93
+
+
+State 72
+
+   38 expr: expr MINUS . expr
+
+    IF       shift, and go to state 34
+    LET      shift, and go to state 35
+    WHILE    shift, and go to state 36
+    CASE     shift, and go to state 37
+    NEW      shift, and go to state 38
+    ISVOID   shift, and go to state 39
+    NOT      shift, and go to state 40
+    LPAREN   shift, and go to state 41
+    LBRACE   shift, and go to state 42
+    NEG      shift, and go to state 43
+    TRUE     shift, and go to state 44
+    FALSE    shift, and go to state 45
+    STRING   shift, and go to state 46
+    ID       shift, and go to state 47
+    INTEGER  shift, and go to state 48
+
+    expr  go to state 94
+
+
+State 73
+
+   39 expr: expr MUL . expr
+
+    IF       shift, and go to state 34
+    LET      shift, and go to state 35
+    WHILE    shift, and go to state 36
+    CASE     shift, and go to state 37
+    NEW      shift, and go to state 38
+    ISVOID   shift, and go to state 39
+    NOT      shift, and go to state 40
+    LPAREN   shift, and go to state 41
+    LBRACE   shift, and go to state 42
+    NEG      shift, and go to state 43
+    TRUE     shift, and go to state 44
+    FALSE    shift, and go to state 45
+    STRING   shift, and go to state 46
+    ID       shift, and go to state 47
+    INTEGER  shift, and go to state 48
+
+    expr  go to state 95
+
+
+State 74
+
+   40 expr: expr DIV . expr
+
+    IF       shift, and go to state 34
+    LET      shift, and go to state 35
+    WHILE    shift, and go to state 36
+    CASE     shift, and go to state 37
+    NEW      shift, and go to state 38
+    ISVOID   shift, and go to state 39
+    NOT      shift, and go to state 40
+    LPAREN   shift, and go to state 41
+    LBRACE   shift, and go to state 42
+    NEG      shift, and go to state 43
+    TRUE     shift, and go to state 44
+    FALSE    shift, and go to state 45
+    STRING   shift, and go to state 46
+    ID       shift, and go to state 47
+    INTEGER  shift, and go to state 48
+
+    expr  go to state 96
+
+
+State 75
+
+   16 optional_dispatch: ATSIGN . TYPE
+
+    TYPE  shift, and go to state 97
+
+
+State 76
+
+   28 expr: expr optional_dispatch . DOT ID LPAREN parameter_list RPAREN
+
+    DOT  shift, and go to state 98
+
+
+State 77
+
+    8 feature: ID LPAREN parameter_list RPAREN COLON TYPE LBRACE . expr RBRACE SEMICOLON
+
+    IF       shift, and go to state 34
+    LET      shift, and go to state 35
+    WHILE    shift, and go to state 36
+    CASE     shift, and go to state 37
+    NEW      shift, and go to state 38
+    ISVOID   shift, and go to state 39
+    NOT      shift, and go to state 40
+    LPAREN   shift, and go to state 41
+    LBRACE   shift, and go to state 42
+    NEG      shift, and go to state 43
+    TRUE     shift, and go to state 44
+    FALSE    shift, and go to state 45
+    STRING   shift, and go to state 46
+    ID       shift, and go to state 47
+    INTEGER  shift, and go to state 48
+
+    expr  go to state 99
+
+
+State 78
+
+   30 expr: IF expr THEN . expr ELSE expr FI
+
+    IF       shift, and go to state 34
+    LET      shift, and go to state 35
+    WHILE    shift, and go to state 36
+    CASE     shift, and go to state 37
+    NEW      shift, and go to state 38
+    ISVOID   shift, and go to state 39
+    NOT      shift, and go to state 40
+    LPAREN   shift, and go to state 41
+    LBRACE   shift, and go to state 42
+    NEG      shift, and go to state 43
+    TRUE     shift, and go to state 44
+    FALSE    shift, and go to state 45
+    STRING   shift, and go to state 46
+    ID       shift, and go to state 47
+    INTEGER  shift, and go to state 48
+
+    expr  go to state 100
+
+
+State 79
+
+   20 let_binding: ID COLON . TYPE optional_difinition
+
+    TYPE  shift, and go to state 101
+
+
+State 80
+
+   33 expr: LET let_list IN . expr
+
+    IF       shift, and go to state 34
+    LET      shift, and go to state 35
+    WHILE    shift, and go to state 36
+    CASE     shift, and go to state 37
+    NEW      shift, and go to state 38
+    ISVOID   shift, and go to state 39
+    NOT      shift, and go to state 40
+    LPAREN   shift, and go to state 41
+    LBRACE   shift, and go to state 42
+    NEG      shift, and go to state 43
+    TRUE     shift, and go to state 44
+    FALSE    shift, and go to state 45
+    STRING   shift, and go to state 46
+    ID       shift, and go to state 47
+    INTEGER  shift, and go to state 48
+
+    expr  go to state 102
+
+
+State 81
+
+   19 let_list: let_list COMMA . let_binding
+
+    ID  shift, and go to state 53
+
+    let_binding  go to state 103
+
+
+State 82
+
+   31 expr: WHILE expr LOOP . expr POOL
+
+    IF       shift, and go to state 34
+    LET      shift, and go to state 35
+    WHILE    shift, and go to state 36
+    CASE     shift, and go to state 37
+    NEW      shift, and go to state 38
+    ISVOID   shift, and go to state 39
+    NOT      shift, and go to state 40
+    LPAREN   shift, and go to state 41
+    LBRACE   shift, and go to state 42
+    NEG      shift, and go to state 43
+    TRUE     shift, and go to state 44
+    FALSE    shift, and go to state 45
+    STRING   shift, and go to state 46
+    ID       shift, and go to state 47
+    INTEGER  shift, and go to state 48
+
+    expr  go to state 104
+
+
+State 83
+
+   34 expr: CASE expr OF . case_list ESAC
+
+    ID  shift, and go to state 105
+
+    case_list    go to state 106
+    case_branch  go to state 107
+
+
+State 84
+
+   46 expr: LPAREN expr RPAREN .
+
+    $default  reduce using rule 46 (expr)
+
+
+State 85
+
+   32 expr: LBRACE block_expr_list RBRACE .
+
+    $default  reduce using rule 32 (expr)
+
+
+State 86
+
+   25 block_expr_list: block_expr_list block_expr .
+
+    $default  reduce using rule 25 (block_expr_list)
+
+
+State 87
+
+   26 block_expr: expr SEMICOLON .
+
+    $default  reduce using rule 26 (block_expr)
+
+
+State 88
+
+   11 parameter_list: parameter_list . COMMA parameter
+   29 expr: ID LPAREN parameter_list . RPAREN
+
+    RPAREN  shift, and go to state 108
+    COMMA   shift, and go to state 28
+
+
+State 89
+
+   27 expr: ID ASSIGN expr .
+   28     | expr . optional_dispatch DOT ID LPAREN parameter_list RPAREN
+   37     | expr . PLUS expr
+   38     | expr . MINUS expr
+   39     | expr . MUL expr
+   40     | expr . DIV expr
+   42     | expr . LT expr
+   43     | expr . LTE expr
+   44     | expr . EQUAL expr
+
+    ATSIGN  shift, and go to state 75
+
+    DOT       reduce using rule 17 (optional_dispatch)
+    DOT       [reduce using rule 27 (expr)]
+    ATSIGN    [reduce using rule 27 (expr)]
+    $default  reduce using rule 27 (expr)
+
+    optional_dispatch  go to state 76
+
+
+State 90
+
+   28 expr: expr . optional_dispatch DOT ID LPAREN parameter_list RPAREN
+   37     | expr . PLUS expr
+   38     | expr . MINUS expr
+   39     | expr . MUL expr
+   40     | expr . DIV expr
+   42     | expr . LT expr
+   43     | expr . LTE expr
+   44     | expr . EQUAL expr
+   44     | expr EQUAL expr .
+
+    PLUS    shift, and go to state 71
+    MINUS   shift, and go to state 72
+    MUL     shift, and go to state 73
+    DIV     shift, and go to state 74
+    ATSIGN  shift, and go to state 75
+
+    EQUAL  error (nonassociative)
+    LTE    error (nonassociative)
+    LT     error (nonassociative)
+
+    DOT       reduce using rule 17 (optional_dispatch)
+    DOT       [reduce using rule 44 (expr)]
+    ATSIGN    [reduce using rule 44 (expr)]
+    $default  reduce using rule 44 (expr)
+
+    optional_dispatch  go to state 76
+
+
+State 91
+
+   28 expr: expr . optional_dispatch DOT ID LPAREN parameter_list RPAREN
+   37     | expr . PLUS expr
+   38     | expr . MINUS expr
+   39     | expr . MUL expr
+   40     | expr . DIV expr
+   42     | expr . LT expr
+   43     | expr . LTE expr
+   43     | expr LTE expr .
+   44     | expr . EQUAL expr
+
+    PLUS    shift, and go to state 71
+    MINUS   shift, and go to state 72
+    MUL     shift, and go to state 73
+    DIV     shift, and go to state 74
+    ATSIGN  shift, and go to state 75
+
+    EQUAL  error (nonassociative)
+    LTE    error (nonassociative)
+    LT     error (nonassociative)
+
+    DOT       reduce using rule 17 (optional_dispatch)
+    DOT       [reduce using rule 43 (expr)]
+    ATSIGN    [reduce using rule 43 (expr)]
+    $default  reduce using rule 43 (expr)
+
+    optional_dispatch  go to state 76
+
+
+State 92
+
+   28 expr: expr . optional_dispatch DOT ID LPAREN parameter_list RPAREN
+   37     | expr . PLUS expr
+   38     | expr . MINUS expr
+   39     | expr . MUL expr
+   40     | expr . DIV expr
+   42     | expr . LT expr
+   42     | expr LT expr .
+   43     | expr . LTE expr
+   44     | expr . EQUAL expr
+
+    PLUS    shift, and go to state 71
+    MINUS   shift, and go to state 72
+    MUL     shift, and go to state 73
+    DIV     shift, and go to state 74
+    ATSIGN  shift, and go to state 75
+
+    EQUAL  error (nonassociative)
+    LTE    error (nonassociative)
+    LT     error (nonassociative)
+
+    DOT       reduce using rule 17 (optional_dispatch)
+    DOT       [reduce using rule 42 (expr)]
+    ATSIGN    [reduce using rule 42 (expr)]
+    $default  reduce using rule 42 (expr)
+
+    optional_dispatch  go to state 76
+
+
+State 93
+
+   28 expr: expr . optional_dispatch DOT ID LPAREN parameter_list RPAREN
+   37     | expr . PLUS expr
+   37     | expr PLUS expr .
+   38     | expr . MINUS expr
+   39     | expr . MUL expr
+   40     | expr . DIV expr
+   42     | expr . LT expr
+   43     | expr . LTE expr
+   44     | expr . EQUAL expr
+
+    MUL     shift, and go to state 73
+    DIV     shift, and go to state 74
+    ATSIGN  shift, and go to state 75
+
+    DOT       reduce using rule 17 (optional_dispatch)
+    DOT       [reduce using rule 37 (expr)]
+    ATSIGN    [reduce using rule 37 (expr)]
+    $default  reduce using rule 37 (expr)
+
+    optional_dispatch  go to state 76
+
+
+State 94
+
+   28 expr: expr . optional_dispatch DOT ID LPAREN parameter_list RPAREN
+   37     | expr . PLUS expr
+   38     | expr . MINUS expr
+   38     | expr MINUS expr .
+   39     | expr . MUL expr
+   40     | expr . DIV expr
+   42     | expr . LT expr
+   43     | expr . LTE expr
+   44     | expr . EQUAL expr
+
+    MUL     shift, and go to state 73
+    DIV     shift, and go to state 74
+    ATSIGN  shift, and go to state 75
+
+    DOT       reduce using rule 17 (optional_dispatch)
+    DOT       [reduce using rule 38 (expr)]
+    ATSIGN    [reduce using rule 38 (expr)]
+    $default  reduce using rule 38 (expr)
+
+    optional_dispatch  go to state 76
+
+
+State 95
+
+   28 expr: expr . optional_dispatch DOT ID LPAREN parameter_list RPAREN
+   37     | expr . PLUS expr
+   38     | expr . MINUS expr
+   39     | expr . MUL expr
+   39     | expr MUL expr .
+   40     | expr . DIV expr
+   42     | expr . LT expr
+   43     | expr . LTE expr
+   44     | expr . EQUAL expr
+
+    ATSIGN  shift, and go to state 75
+
+    DOT       reduce using rule 17 (optional_dispatch)
+    DOT       [reduce using rule 39 (expr)]
+    ATSIGN    [reduce using rule 39 (expr)]
+    $default  reduce using rule 39 (expr)
+
+    optional_dispatch  go to state 76
+
+
+State 96
+
+   28 expr: expr . optional_dispatch DOT ID LPAREN parameter_list RPAREN
+   37     | expr . PLUS expr
+   38     | expr . MINUS expr
+   39     | expr . MUL expr
+   40     | expr . DIV expr
+   40     | expr DIV expr .
+   42     | expr . LT expr
+   43     | expr . LTE expr
+   44     | expr . EQUAL expr
+
+    ATSIGN  shift, and go to state 75
+
+    DOT       reduce using rule 17 (optional_dispatch)
+    DOT       [reduce using rule 40 (expr)]
+    ATSIGN    [reduce using rule 40 (expr)]
+    $default  reduce using rule 40 (expr)
+
+    optional_dispatch  go to state 76
+
+
+State 97
+
+   16 optional_dispatch: ATSIGN TYPE .
+
+    $default  reduce using rule 16 (optional_dispatch)
+
+
+State 98
+
+   28 expr: expr optional_dispatch DOT . ID LPAREN parameter_list RPAREN
+
+    ID  shift, and go to state 109
+
+
+State 99
+
+    8 feature: ID LPAREN parameter_list RPAREN COLON TYPE LBRACE expr . RBRACE SEMICOLON
+   28 expr: expr . optional_dispatch DOT ID LPAREN parameter_list RPAREN
+   37     | expr . PLUS expr
+   38     | expr . MINUS expr
+   39     | expr . MUL expr
+   40     | expr . DIV expr
+   42     | expr . LT expr
+   43     | expr . LTE expr
+   44     | expr . EQUAL expr
+
+    RBRACE  shift, and go to state 110
+    EQUAL   shift, and go to state 68
+    LTE     shift, and go to state 69
+    LT      shift, and go to state 70
+    PLUS    shift, and go to state 71
+    MINUS   shift, and go to state 72
+    MUL     shift, and go to state 73
+    DIV     shift, and go to state 74
+    ATSIGN  shift, and go to state 75
+
+    $default  reduce using rule 17 (optional_dispatch)
+
+    optional_dispatch  go to state 76
+
+
+State 100
+
+   28 expr: expr . optional_dispatch DOT ID LPAREN parameter_list RPAREN
+   30     | IF expr THEN expr . ELSE expr FI
+   37     | expr . PLUS expr
+   38     | expr . MINUS expr
+   39     | expr . MUL expr
+   40     | expr . DIV expr
+   42     | expr . LT expr
+   43     | expr . LTE expr
+   44     | expr . EQUAL expr
+
+    ELSE    shift, and go to state 111
+    EQUAL   shift, and go to state 68
+    LTE     shift, and go to state 69
+    LT      shift, and go to state 70
+    PLUS    shift, and go to state 71
+    MINUS   shift, and go to state 72
+    MUL     shift, and go to state 73
+    DIV     shift, and go to state 74
+    ATSIGN  shift, and go to state 75
+
+    $default  reduce using rule 17 (optional_dispatch)
+
+    optional_dispatch  go to state 76
+
+
+State 101
+
+   20 let_binding: ID COLON TYPE . optional_difinition
+
+    ASSIGN  shift, and go to state 29
+
+    $default  reduce using rule 15 (optional_difinition)
+
+    optional_difinition  go to state 112
+
+
+State 102
+
+   28 expr: expr . optional_dispatch DOT ID LPAREN parameter_list RPAREN
+   33     | LET let_list IN expr .
+   37     | expr . PLUS expr
+   38     | expr . MINUS expr
+   39     | expr . MUL expr
+   40     | expr . DIV expr
+   42     | expr . LT expr
+   43     | expr . LTE expr
+   44     | expr . EQUAL expr
+
+    EQUAL   shift, and go to state 68
+    LTE     shift, and go to state 69
+    LT      shift, and go to state 70
+    PLUS    shift, and go to state 71
+    MINUS   shift, and go to state 72
+    MUL     shift, and go to state 73
+    DIV     shift, and go to state 74
+    ATSIGN  shift, and go to state 75
+
+    EQUAL     [reduce using rule 33 (expr)]
+    LTE       [reduce using rule 33 (expr)]
+    LT        [reduce using rule 33 (expr)]
+    DOT       reduce using rule 17 (optional_dispatch)
+    DOT       [reduce using rule 33 (expr)]
+    PLUS      [reduce using rule 33 (expr)]
+    MINUS     [reduce using rule 33 (expr)]
+    MUL       [reduce using rule 33 (expr)]
+    DIV       [reduce using rule 33 (expr)]
+    ATSIGN    [reduce using rule 33 (expr)]
+    $default  reduce using rule 33 (expr)
+
+    optional_dispatch  go to state 76
+
+
+State 103
+
+   19 let_list: let_list COMMA let_binding .
+
+    $default  reduce using rule 19 (let_list)
+
+
+State 104
+
+   28 expr: expr . optional_dispatch DOT ID LPAREN parameter_list RPAREN
+   31     | WHILE expr LOOP expr . POOL
+   37     | expr . PLUS expr
+   38     | expr . MINUS expr
+   39     | expr . MUL expr
+   40     | expr . DIV expr
+   42     | expr . LT expr
+   43     | expr . LTE expr
+   44     | expr . EQUAL expr
+
+    POOL    shift, and go to state 113
+    EQUAL   shift, and go to state 68
+    LTE     shift, and go to state 69
+    LT      shift, and go to state 70
+    PLUS    shift, and go to state 71
+    MINUS   shift, and go to state 72
+    MUL     shift, and go to state 73
+    DIV     shift, and go to state 74
+    ATSIGN  shift, and go to state 75
+
+    $default  reduce using rule 17 (optional_dispatch)
+
+    optional_dispatch  go to state 76
+
+
+State 105
+
+   23 case_branch: ID . COLON TYPE DARROW expr SEMICOLON
+
+    COLON  shift, and go to state 114
+
+
+State 106
+
+   22 case_list: case_list . case_branch
+   34 expr: CASE expr OF case_list . ESAC
+
+    ESAC  shift, and go to state 115
+    ID    shift, and go to state 105
+
+    case_branch  go to state 116
+
+
+State 107
+
+   21 case_list: case_branch .
+
+    $default  reduce using rule 21 (case_list)
+
+
+State 108
+
+   29 expr: ID LPAREN parameter_list RPAREN .
+
+    $default  reduce using rule 29 (expr)
+
+
+State 109
+
+   28 expr: expr optional_dispatch DOT ID . LPAREN parameter_list RPAREN
+
+    LPAREN  shift, and go to state 117
+
+
+State 110
+
+    8 feature: ID LPAREN parameter_list RPAREN COLON TYPE LBRACE expr RBRACE . SEMICOLON
+
+    SEMICOLON  shift, and go to state 118
+
+
+State 111
+
+   30 expr: IF expr THEN expr ELSE . expr FI
+
+    IF       shift, and go to state 34
+    LET      shift, and go to state 35
+    WHILE    shift, and go to state 36
+    CASE     shift, and go to state 37
+    NEW      shift, and go to state 38
+    ISVOID   shift, and go to state 39
+    NOT      shift, and go to state 40
+    LPAREN   shift, and go to state 41
+    LBRACE   shift, and go to state 42
+    NEG      shift, and go to state 43
+    TRUE     shift, and go to state 44
+    FALSE    shift, and go to state 45
+    STRING   shift, and go to state 46
+    ID       shift, and go to state 47
+    INTEGER  shift, and go to state 48
+
+    expr  go to state 119
+
+
+State 112
+
+   20 let_binding: ID COLON TYPE optional_difinition .
+
+    $default  reduce using rule 20 (let_binding)
+
+
+State 113
+
+   31 expr: WHILE expr LOOP expr POOL .
+
+    $default  reduce using rule 31 (expr)
+
+
+State 114
+
+   23 case_branch: ID COLON . TYPE DARROW expr SEMICOLON
+
+    TYPE  shift, and go to state 120
+
+
+State 115
+
+   34 expr: CASE expr OF case_list ESAC .
+
+    $default  reduce using rule 34 (expr)
+
+
+State 116
+
+   22 case_list: case_list case_branch .
+
+    $default  reduce using rule 22 (case_list)
+
+
+State 117
+
+   28 expr: expr optional_dispatch DOT ID LPAREN . parameter_list RPAREN
+
+    ID  shift, and go to state 21
+
+    $default  reduce using rule 12 (parameter_list)
+
+    parameter_list  go to state 121
+    parameter       go to state 23
+
+
+State 118
+
+    8 feature: ID LPAREN parameter_list RPAREN COLON TYPE LBRACE expr RBRACE SEMICOLON .
+
+    $default  reduce using rule 8 (feature)
+
+
+State 119
+
+   28 expr: expr . optional_dispatch DOT ID LPAREN parameter_list RPAREN
+   30     | IF expr THEN expr ELSE expr . FI
+   37     | expr . PLUS expr
+   38     | expr . MINUS expr
+   39     | expr . MUL expr
+   40     | expr . DIV expr
+   42     | expr . LT expr
+   43     | expr . LTE expr
+   44     | expr . EQUAL expr
+
+    FI      shift, and go to state 122
+    EQUAL   shift, and go to state 68
+    LTE     shift, and go to state 69
+    LT      shift, and go to state 70
+    PLUS    shift, and go to state 71
+    MINUS   shift, and go to state 72
+    MUL     shift, and go to state 73
+    DIV     shift, and go to state 74
+    ATSIGN  shift, and go to state 75
+
+    $default  reduce using rule 17 (optional_dispatch)
+
+    optional_dispatch  go to state 76
+
+
+State 120
+
+   23 case_branch: ID COLON TYPE . DARROW expr SEMICOLON
+
+    DARROW  shift, and go to state 123
+
+
+State 121
+
+   11 parameter_list: parameter_list . COMMA parameter
+   28 expr: expr optional_dispatch DOT ID LPAREN parameter_list . RPAREN
+
+    RPAREN  shift, and go to state 124
+    COMMA   shift, and go to state 28
+
+
+State 122
+
+   30 expr: IF expr THEN expr ELSE expr FI .
+
+    $default  reduce using rule 30 (expr)
+
+
+State 123
+
+   23 case_branch: ID COLON TYPE DARROW . expr SEMICOLON
+
+    IF       shift, and go to state 34
+    LET      shift, and go to state 35
+    WHILE    shift, and go to state 36
+    CASE     shift, and go to state 37
+    NEW      shift, and go to state 38
+    ISVOID   shift, and go to state 39
+    NOT      shift, and go to state 40
+    LPAREN   shift, and go to state 41
+    LBRACE   shift, and go to state 42
+    NEG      shift, and go to state 43
+    TRUE     shift, and go to state 44
+    FALSE    shift, and go to state 45
+    STRING   shift, and go to state 46
+    ID       shift, and go to state 47
+    INTEGER  shift, and go to state 48
+
+    expr  go to state 125
+
+
+State 124
+
+   28 expr: expr optional_dispatch DOT ID LPAREN parameter_list RPAREN .
+
+    $default  reduce using rule 28 (expr)
+
+
+State 125
+
+   23 case_branch: ID COLON TYPE DARROW expr . SEMICOLON
+   28 expr: expr . optional_dispatch DOT ID LPAREN parameter_list RPAREN
+   37     | expr . PLUS expr
+   38     | expr . MINUS expr
+   39     | expr . MUL expr
+   40     | expr . DIV expr
+   42     | expr . LT expr
+   43     | expr . LTE expr
+   44     | expr . EQUAL expr
+
+    EQUAL      shift, and go to state 68
+    LTE        shift, and go to state 69
+    LT         shift, and go to state 70
+    SEMICOLON  shift, and go to state 126
+    PLUS       shift, and go to state 71
+    MINUS      shift, and go to state 72
+    MUL        shift, and go to state 73
+    DIV        shift, and go to state 74
+    ATSIGN     shift, and go to state 75
+
+    $default  reduce using rule 17 (optional_dispatch)
+
+    optional_dispatch  go to state 76
+
+
+State 126
+
+   23 case_branch: ID COLON TYPE DARROW expr SEMICOLON .
+
+    $default  reduce using rule 23 (case_branch)

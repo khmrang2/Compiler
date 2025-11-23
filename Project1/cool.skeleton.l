@@ -3,6 +3,7 @@
  * 이 프로그램은 한양대학교 ERICA 컴퓨터학부 학생을 위한 교육용으로 제작되었다.
  * 한양대학교 ERICA 학생이 아닌 자는 이 프로그램을 수정하거나 배포할 수 없다.
  * 프로그램을 수정할 경우 날짜, 학과, 학번, 이름, 수정 내용을 기록한다.
+ * 2020088113 컴퓨터학부 김현민 -> 프로젝트 #1 Lexcial Analysis 과제를 위해 Flex RE를 작성함.
  */
 
 /*** Definition Section ***/
@@ -13,9 +14,6 @@
 #include <stdlib.h>
 #include "cool.tab.h"
 int lineNo = 1;
-int chars = 0;
-int words = 0;
-int lines = 0;
 %}
 
 NEWLINE     (\r\n|\n)
